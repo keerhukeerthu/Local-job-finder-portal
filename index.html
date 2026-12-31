@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Find trusted jobs and local opportunities near you.">
+    <title>Local Job Finder Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="#home" data-view="home" aria-label="Local Job Finder home">
+            <span class="brand-mark" aria-hidden="true">L</span>
+            <span>Local<span class="brand-accent">Job</span></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation">
+            <span></span><span></span><span></span>
+        </button>
+        <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+            <a class="nav-link active" href="#home" data-view="home">Home</a>
+            <a class="nav-link" href="#search" data-view="search">Find Jobs</a>
+            <a class="nav-link" href="#register" data-view="register">Register</a>
+            <a class="nav-link" href="#post-job" data-view="post-job">Post a Job</a>
+            <a class="nav-link" href="#contact" data-view="contact">Contact</a>
+        </nav>
+        <button class="header-action" type="button" data-view="register">Create Profile</button>
+    </header>
+
+    <main>
+        <section id="home" class="view hero view-active" aria-labelledby="home-title">
+            <div class="hero-content">
+                <p class="eyebrow">Good work, close to home</p>
+                <h1 id="home-title">Find your next job <span>near you.</span></h1>
+                <p class="hero-copy">Explore trusted local opportunities, connect with employers, and take your next career step.</p>
+                <form id="quick-search" class="hero-search" novalidate>
+                    <label>
+                        <span>Location</span>
+                        <input id="quick-location" type="text" placeholder="e.g. Tindivanam">
+                    </label>
+                    <label>
+                        <span>Role or keyword</span>
+                        <input id="quick-role" type="text" placeholder="e.g. Sales assistant">
+                    </label>
+                    <button class="primary-button" type="submit">Search jobs</button>
+                </form>
+                <div class="hero-actions">
+                    <button class="primary-button" type="button" data-view="search">Find a Job</button>
+                    <button class="secondary-button" type="button" data-view="post-job">Post a Job</button>
+                </div>
+                <div class="hero-stats"><strong id="job-count">6</strong><span>local opportunities to explore</span></div>
+            </div>
+            <aside class="hero-aside" aria-label="Local job search highlights">
+                <div class="hero-badge">Your community, your career</div>
+                <div class="hero-illustration" aria-hidden="true">
+                    <div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div>
+                    <div class="briefcase"><span></span></div>
+                </div>
+                <div class="hero-note"><span class="note-icon" aria-hidden="true">✓</span><div><strong>Opportunities nearby</strong><small>Find work that fits your life</small></div></div>
+            </aside>
+            <div class="recent-jobs">
+                <div class="section-heading">
+                    <div><p class="eyebrow">Fresh opportunities</p><h2>Recent local jobs</h2></div>
+                    <button class="text-button" type="button" data-view="search">Browse all jobs →</button>
+                </div>
+                <div id="recent-job-list" class="recent-grid"></div>
+            </div>
+        </section>
+
+        <section id="register" class="view section split-section" aria-labelledby="register-title" hidden>
+            <div class="section-copy">
+                <p class="eyebrow">Job seeker registration</p>
+                <h2 id="register-title">Make your next move</h2>
+                <p>Create a profile with your skills and experience. Your profile is saved privately on this device.</p>
+                <ul class="benefit-list"><li>✓ Quick, simple registration</li><li>✓ Keep your details ready to apply</li><li>✓ Free for job seekers</li></ul>
+            </div>
+            <form id="registration-form" class="card-form" novalidate>
+                <div class="form-grid">
+                    <label>Full name<input name="name" type="text" autocomplete="name" required><span class="field-error" aria-live="polite"></span></label>
+                    <label>Email address<input name="email" type="email" autocomplete="email" required><span class="field-error" aria-live="polite"></span></label>
+                    <label>Phone number<input name="phone" type="tel" autocomplete="tel" required><span class="field-error" aria-live="polite"></span></label>
+                    <label>Location<input name="location" type="text" autocomplete="address-level2" required><span class="field-error" aria-live="polite"></span></label>
+                    <label class="full-width">Skills<input name="skills" type="text" placeholder="e.g. Customer service, Excel" required><span class="field-error" aria-live="polite"></span></label>
+                    <label class="full-width">Experience<textarea name="experience" rows="4" placeholder="Tell employers about your experience" required></textarea><span class="field-error" aria-live="polite"></span></label>
+                </div>
+                <p class="form-message" role="status" aria-live="polite"></p>
+                <button class="primary-button" type="submit">Create profile</button>
+            </form>
+        </section>
+
+        <section id="search" class="view section search-section" aria-labelledby="search-title" hidden>
+            <div class="section-heading">
+                <div><p class="eyebrow">Find your fit</p><h2 id="search-title">Search local jobs</h2><p class="section-intro">Combine location, role, and category to narrow your search.</p></div>
+            </div>
+            <form id="job-search-form" class="filter-bar" novalidate>
+                <label>Location<input id="filter-location" name="location" type="search" placeholder="Any location"></label>
+                <label>Role or keyword<input id="filter-role" name="role" type="search" placeholder="Job title or skill"></label>
+                <label>Category<select id="filter-category" name="category"><option value="">All categories</option></select></label>
+                <button class="primary-button" type="submit">Show results</button>
+            </form>
+            <button id="clear-filters" class="text-button clear-button" type="button">Clear filters</button>
+            <div id="search-summary" class="search-summary" aria-live="polite"></div>
+            <div id="job-list" class="job-grid" aria-live="polite"></div>
+        </section>
+
+        <section id="listings" class="view section listings-section" aria-labelledby="listings-title" hidden>
+            <div class="section-heading">
+                <div><p class="eyebrow">Local opportunities</p><h2 id="listings-title">Job listings</h2></div>
+                <button class="secondary-button" type="button" data-view="search">Edit search</button>
+            </div>
+            <p id="listing-context" class="section-intro"></p>
+            <div id="listing-job-list" class="job-grid" aria-live="polite"></div>
+        </section>
+
+        <section id="job-details" class="view section details-section" aria-labelledby="details-title" hidden>
+            <button id="back-to-listings" class="text-button back-button" type="button">← Back to job listings</button>
+            <article id="details-content" class="details-card"></article>
+        </section>
+
+        <section id="apply" class="view section apply-section" aria-labelledby="apply-title" hidden>
+            <div class="section-heading">
+                <div><p class="eyebrow">Take the next step</p><h2 id="apply-title">Apply for this job</h2></div>
+            </div>
+            <p id="apply-job-title" class="apply-job-title"></p>
+            <form id="application-form" class="card-form narrow-form" novalidate>
+                <div class="form-grid">
+                    <label>Full name<input name="name" type="text" autocomplete="name" required><span class="field-error" aria-live="polite"></span></label>
+                    <label>Email address<input name="email" type="email" autocomplete="email" required><span class="field-error" aria-live="polite"></span></label>
+                    <label>Phone number<input name="phone" type="tel" autocomplete="tel" required><span class="field-error" aria-live="polite"></span></label>
+                    <label class="full-width">Short message<textarea name="message" rows="5" maxlength="1000" required placeholder="Introduce yourself and share why you're interested"></textarea><span class="field-error" aria-live="polite"></span></label>
+                </div>
+                <p class="form-message" role="status" aria-live="polite"></p>
+                <button class="primary-button" type="submit">Submit application</button>
+            </form>
+        </section>
+
+        <section id="post-job" class="view section split-section employer-section" aria-labelledby="post-job-title" hidden>
+            <div class="section-copy">
+                <p class="eyebrow">For local employers</p>
+                <h2 id="post-job-title">Find the right person nearby</h2>
+                <p>Share your opening with local job seekers. New listings appear immediately on this device.</p>
+            </div>
+            <form id="employer-form" class="card-form" novalidate>
+                <div class="form-grid">
+                    <label>Job title<input name="title" type="text" required><span class="field-error" aria-live="polite"></span></label>
+                    <label>Company name<input name="company" type="text" required><span class="field-error" aria-live="polite"></span></label>
+                    <label>Location<input name="location" type="text" required><span class="field-error" aria-live="polite"></span></label>
+                    <label>Category<select name="category" required><option value="">Select category</option><option>Administration</option><option>Education</option><option>Healthcare</option><option>Hospitality</option><option>IT</option><option>Manufacturing</option><option>Office</option><option>Sales</option><option>Other</option></select><span class="field-error" aria-live="polite"></span></label>
+                    <label>Salary<input name="salary" type="text" placeholder="e.g. ₹18,000/month" required><span class="field-error" aria-live="polite"></span></label>
+                    <label>Contact email<input name="contactEmail" type="email" autocomplete="email" required><span class="field-error" aria-live="polite"></span></label>
+                    <label class="full-width">Description<textarea name="description" rows="4" required></textarea><span class="field-error" aria-live="polite"></span></label>
+                    <label class="full-width">Requirements<textarea name="requirements" rows="4" required></textarea><span class="field-error" aria-live="polite"></span></label>
+                </div>
+                <p class="form-message" role="status" aria-live="polite"></p>
+                <button class="primary-button" type="submit">Post job</button>
+            </form>
+        </section>
+
+        <section id="contact" class="view section contact-section" aria-labelledby="contact-title" hidden>
+            <div class="contact-details">
+                <p class="eyebrow">We’re here to help</p>
+                <h2 id="contact-title">Contact Local Job Finder</h2>
+                <p>Questions or feedback? Send us a message and help us make local job searching better.</p>
+                <div class="contact-item"><span aria-hidden="true">⌖</span><div><strong>Visit us</strong><small>48 Market Road, Tindivanam</small></div></div>
+                <div class="contact-item"><span aria-hidden="true">☎</span><div><strong>Call us</strong><small>+91 4146 220 180</small></div></div>
+                <div class="contact-item"><span aria-hidden="true">✉</span><div><strong>Email us</strong><small>hello@localjob.example</small></div></div>
+            </div>
+            <form id="contact-form" class="card-form" novalidate>
+                <div class="form-grid">
+                    <label>Full name<input name="name" type="text" autocomplete="name" required><span class="field-error" aria-live="polite"></span></label>
+                    <label>Email address<input name="email" type="email" autocomplete="email" required><span class="field-error" aria-live="polite"></span></label>
+                    <label class="full-width">Message<textarea name="message" rows="5" required></textarea><span class="field-error" aria-live="polite"></span></label>
+                </div>
+                <p class="form-message" role="status" aria-live="polite"></p>
+                <button class="primary-button" type="submit">Send feedback</button>
+            </form>
+        </section>
+    </main>
+
+    <footer><a class="brand footer-brand" href="#home" data-view="home"><span class="brand-mark" aria-hidden="true">L</span><span>Local<span class="brand-accent">Job</span></span></a><p>Connecting local people with local opportunities.</p><small>© 2026 Local Job Finder Portal</small></footer>
+    <script src="script.js"></script>
+</body>
+</html>
